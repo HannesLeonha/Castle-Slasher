@@ -1,0 +1,73 @@
+[gd_scene load_steps=8 format=3 uid="uid://bguv6la4j2q2d"]
+
+[ext_resource type="PackedScene" uid="uid://bepyqci2y2v6x" path="res://objects/player/Player.tscn" id="1_f5mi5"]
+[ext_resource type="Texture2D" uid="uid://dp6qhpe413wr8" path="res://assets/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr" id="2_h6uuc"]
+[ext_resource type="Texture2D" uid="uid://cs4a322aund3h" path="res://assets/textures/dev/grids/Dark/texture_07.png" id="2_qbm35"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ilrk1"]
+albedo_texture = ExtResource("2_qbm35")
+uv1_offset = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_d7d73"]
+panorama = ExtResource("2_h6uuc")
+
+[sub_resource type="Sky" id="Sky_1sgf4"]
+sky_material = SubResource("PanoramaSkyMaterial_d7d73")
+
+[sub_resource type="Environment" id="Environment_4pj18"]
+background_mode = 2
+sky = SubResource("Sky_1sgf4")
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_sky_contribution = 0.5
+ambient_light_energy = 1.19
+tonemap_mode = 2
+glow_enabled = true
+glow_bloom = 0.04
+
+[node name="TestScene" type="Node3D"]
+
+[node name="Player" parent="." instance=ExtResource("1_f5mi5")]
+
+[node name="Scene" type="Node3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="Scene"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(99, 1, 99)
+material = SubResource("StandardMaterial3D_ilrk1")
+
+[node name="Wall" type="CSGBox3D" parent="Scene"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 2.5, 0)
+use_collision = true
+size = Vector3(1, 5, 49)
+material = SubResource("StandardMaterial3D_ilrk1")
+
+[node name="Wall2" type="CSGBox3D" parent="Scene"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 1.5, 0)
+use_collision = true
+size = Vector3(9, 3, 9)
+material = SubResource("StandardMaterial3D_ilrk1")
+
+[node name="Wall3" type="CSGBox3D" parent="Scene"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 1, 9)
+use_collision = true
+size = Vector3(9, 2, 9)
+material = SubResource("StandardMaterial3D_ilrk1")
+
+[node name="Wall4" type="CSGBox3D" parent="Scene"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.5, 18)
+use_collision = true
+size = Vector3(9, 1, 9)
+material = SubResource("StandardMaterial3D_ilrk1")
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment"]
+transform = Transform3D(-0.983885, -0.121027, 0.131616, 0, 0.736097, 0.676876, -0.178802, 0.665968, -0.724235, 0, 0, 0)
+layers = 524289
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+environment = SubResource("Environment_4pj18")

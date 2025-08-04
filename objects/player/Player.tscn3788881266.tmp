@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://bepyqci2y2v6x"]
+
+[ext_resource type="Script" uid="uid://c25kew3qy76eq" path="res://scripts/components/Health.gd" id="1_o6ghu"]
+[ext_resource type="Script" uid="uid://cjbixpi8psmql" path="res://scripts/player/PlayerMovement.gd" id="1_sllil"]
+[ext_resource type="Script" uid="uid://d0ucnvvgybuvb" path="res://scripts/player/PlayerLook.gd" id="3_1fx2d"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o6ghu"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_sllil")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("1_o6ghu")
+metadata/_custom_type_script = "uid://c25kew3qy76eq"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_o6ghu")
+
+[node name="Head" type="Node3D" parent="." node_paths=PackedStringArray("body")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+script = ExtResource("3_1fx2d")
+body = NodePath("..")
+MOUSE_SENSITIVITY = 0.2
+MIN_VERTICAL_LOOK = -85.0
+MAX_VERTICAL_LOOK = 85.0
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+fov = 37.8493

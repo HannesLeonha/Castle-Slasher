@@ -1,0 +1,78 @@
+[gd_scene load_steps=5 format=3 uid="uid://bepyqci2y2v6x"]
+
+[ext_resource type="Script" uid="uid://c25kew3qy76eq" path="res://scripts/components/Health.gd" id="1_o6ghu"]
+[ext_resource type="Script" uid="uid://cjbixpi8psmql" path="res://scripts/player/PlayerMovement.gd" id="1_sllil"]
+[ext_resource type="Script" uid="uid://d0ucnvvgybuvb" path="res://scripts/player/PlayerCamera.gd" id="3_1fx2d"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o6ghu"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_sllil")
+ACCELERATION = 50.0
+DECELERATION = 25.0
+TURN_SPEED = 40.0
+FLOOR_SPEED = 13.0
+AIR_ACCELERATION = 10.0
+AIR_DECELERATION = 1.0
+AIR_TURN_SPEED = 20.0
+AIR_SPEED = 10.0
+VARIABLE_JUMP_CUTOFF = 2.0
+DOWN_GRAVITY = 1.5
+JUMP_VELOCITY = 7.5
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="WeaponViewportContainer" type="SubViewportContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="WeaponViewport" type="SubViewport" parent="CanvasLayer/WeaponViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="WeaponCamera3D" type="Camera3D" parent="CanvasLayer/WeaponViewportContainer/WeaponViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+cull_mask = 524288
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("1_o6ghu")
+metadata/_custom_type_script = "uid://c25kew3qy76eq"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_o6ghu")
+
+[node name="Head" type="Node3D" parent="." node_paths=PackedStringArray("BODY", "CAMERA", "WEAPON_CAMERA")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+script = ExtResource("3_1fx2d")
+MOUSE_SENSITIVITY = 0.2
+CONTROLLER_SENSITIVITY = 0.4
+MIN_VERTICAL_LOOK = -85.0
+MAX_VERTICAL_LOOK = 85.0
+SPEED_FOR_MAX_DEGREES = 13.0
+LEAN_AMOUNT_DEGREES = 3.0
+LEAN_ROTATION_DEGREES = 3.0
+BODY = NodePath("..")
+CAMERA = NodePath("Camera3D")
+WEAPON_CAMERA = NodePath("../CanvasLayer/WeaponViewportContainer/WeaponViewport/WeaponCamera3D")
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+cull_mask = 524287
+
+[node name="Weapon" type="Node3D" parent="Head"]
+transform = Transform3D(0.657263, 0.267341, 0.122203, -0.240693, 0.661299, -0.152154, -0.168736, 0.0980441, 0.693048, 0.205, -0.27, -0.35)
+
+[node name="WeaponPlaceholderHandle" type="CSGCylinder3D" parent="Head/Weapon"]
+transform = Transform3D(0.05, 0, 0, 0, 0.1, 0, 0, 0, 0.05, 0, 0, 0)
+layers = 524288
+
+[node name="WeaponPlaceholderBlade" type="CSGBox3D" parent="Head/Weapon"]
+transform = Transform3D(0.009, 0, 0, 0, 0.365, 0, 0, 0, 0.073, 0, 0.275, 0)
+layers = 524288
