@@ -1,0 +1,38 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://dk7a6h2aamprq"
+path.s3tc="res://.godot/imported/sword_powder-coated-metal_normal-ogl.png-4e7304a350035fda450e85c5d5681f44.s3tc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "8f31986d2d88a43afe276d64c4fd8197"
+}
+
+[deps]
+
+source_file="res://assets/models/sword/sword_powder-coated-metal_normal-ogl.png"
+dest_files=["res://.godot/imported/sword_powder-coated-metal_normal-ogl.png-4e7304a350035fda450e85c5d5681f44.s3tc.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=1
+roughness/src_normal="res://assets/models/sword/sword_powder-coated-metal_normal-ogl.png"
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

@@ -1,10 +1,11 @@
-[gd_scene load_steps=21 format=4 uid="uid://bepyqci2y2v6x"]
+[gd_scene load_steps=22 format=4 uid="uid://bepyqci2y2v6x"]
 
 [ext_resource type="Script" uid="uid://c25kew3qy76eq" path="res://scripts/components/HealthComponent.gd" id="1_o6ghu"]
 [ext_resource type="Script" uid="uid://cjbixpi8psmql" path="res://scripts/player/PlayerMovement.gd" id="1_sllil"]
 [ext_resource type="Script" uid="uid://c1siyb1asia1b" path="res://scripts/ui/ingame/HealthDisplay.gd" id="2_6o7ef"]
 [ext_resource type="Script" uid="uid://d0ucnvvgybuvb" path="res://scripts/player/PlayerCamera.gd" id="3_1fx2d"]
 [ext_resource type="Script" uid="uid://domtguw8m7cfl" path="res://scripts/components/HurtboxComponent.gd" id="5_h7ooo"]
+[ext_resource type="PackedScene" uid="uid://bnmkeorj2njfw" path="res://assets/models/sword/sword.tscn" id="6_t2uaq"]
 
 [sub_resource type="Image" id="Image_6o7ef"]
 data = {
@@ -1260,13 +1261,5 @@ current = true
 [node name="AudioListener3D" type="AudioListener3D" parent="Head"]
 current = true
 
-[node name="Weapon" type="Node3D" parent="Head"]
-transform = Transform3D(0.657263, 0.267341, 0.122203, -0.240693, 0.661299, -0.152154, -0.168736, 0.0980441, 0.693048, 0.205, -0.27, -0.35)
-
-[node name="WeaponPlaceholderHandle" type="CSGCylinder3D" parent="Head/Weapon"]
-transform = Transform3D(0.05, 0, 0, 0, 0.1, 0, 0, 0, 0.05, 0, 0, 0)
-layers = 524288
-
-[node name="WeaponPlaceholderBlade" type="CSGBox3D" parent="Head/Weapon"]
-transform = Transform3D(0.009, 0, 0, 0, 0.365, 0, 0, 0, 0.073, 0, 0.275, 0)
-layers = 524288
+[node name="Sword" parent="Head" instance=ExtResource("6_t2uaq")]
+transform = Transform3D(-0.277975, 0.415259, -0.0170204, -0.115177, -0.096645, -0.476858, -0.399329, -0.261189, 0.149386, 0.662, -0.025, -0.693)

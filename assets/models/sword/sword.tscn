@@ -1,0 +1,41 @@
+[gd_scene load_steps=2 format=3 uid="uid://bnmkeorj2njfw"]
+
+[ext_resource type="PackedScene" uid="uid://dbgdncrbaa2px" path="res://assets/models/sword/sword.glb" id="1_jbnoc"]
+
+[node name="sword" instance=ExtResource("1_jbnoc")]
+
+[node name="Light Blade" parent="." index="0"]
+layers = 524288
+
+[node name="Blade Stick" parent="." index="1"]
+layers = 524288
+
+[node name="Hilt" parent="." index="2"]
+layers = 524288
+
+[node name="Skrew" parent="." index="3"]
+layers = 524288
+
+[node name="Skrew_001" parent="." index="4"]
+layers = 524288
+
+[node name="Skrew_002" parent="." index="5"]
+layers = 524288
+
+[node name="Skrew_003" parent="." index="6"]
+layers = 524288
+
+[node name="Skrew_004" parent="." index="7"]
+layers = 524288
+
+[node name="Skrew_005" parent="." index="8"]
+layers = 524288
+
+[node name="Blade Holder 1" parent="." index="9"]
+layers = 524288
+
+[node name="Blade Holder 2" parent="." index="10"]
+layers = 524288
+
+[node name="Blade Holder 3" parent="." index="11"]
+layers = 524288
