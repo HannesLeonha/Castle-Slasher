@@ -1,4 +1,4 @@
-extends Node3D
+class_name PlayerHead extends Node3D
 
 @export_category("Input")
 ## Arbituary value for mouse input sensitivity
@@ -85,7 +85,7 @@ func _rotate_player(x: float, y: float) -> void:
 	look_rotation.x = clampf(look_rotation.x, deg_to_rad(MIN_VERTICAL_LOOK), deg_to_rad(MAX_VERTICAL_LOOK))
 
 func _lean() -> void:
-	var leanAmount: float = BODY.velocity.length() / SPEED_FOR_MAX_DEGREES
+	var leanAmount: float = clampf(BODY.velocity.length() / SPEED_FOR_MAX_DEGREES, 0, 1)
 	var leanDirection: Vector3 = BODY.velocity.rotated(Vector3.UP, -BODY.rotation.y).normalized()
 	leanDirection.y = 0
 	

@@ -1,4 +1,4 @@
-extends CharacterBody3D
+class_name PlayerController extends CharacterBody3D
 
 #TODO Implement more movment options
 #TODO Implement a way to control jump time and height seperatly
@@ -50,6 +50,7 @@ func _physics_process(delta: float) -> void:
 	_apply_gravity(delta)
 	_handle_jump()
 	_handle_horizontal_movement(delta)
+	_dash()
 	
 	if MAX_SPEED != 0:
 		velocity = velocity.normalized() * clampf(velocity.length(), 0, MAX_SPEED)
@@ -116,6 +117,12 @@ func _handle_slide() -> void:
 	
 	#TODO Make collision box smaller
 
+func _dash() -> void:
+	if Input.is_action_just_pressed("player_slide"):
+		var playerRotation := rotation.y + PI
+		var flatLookVector := Vector3(sin(playerRotation), 0 , cos(playerRotation)) * 5
+		velocity += flatLookVector
+
 func _handle_horizontal_movement(delta: float) -> void:
 	#INFO Input
 	var inputDir := Input.get_vector("player_left", "player_right", "player_forward", "player_backward")
@@ -134,5 +141,5 @@ func _handle_horizontal_movement(delta: float) -> void:
 	var stepSize: float = currentAcceleration + velocityDeviation * currentTurnSpeed if inputDir else currentDeceleration
 	
 	var verticalVelocity := velocity.y
-	velocity = velocity.move_toward(speedTarget, stepSize * delta) #delta?
+	velocity = velocity.move_toward(speedTarget, stepSize * delta)
 	velocity.y = verticalVelocity

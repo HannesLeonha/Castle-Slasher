@@ -1,13 +1,21 @@
-[gd_scene load_steps=8 format=3 uid="uid://bguv6la4j2q2d"]
+[gd_scene load_steps=11 format=3 uid="uid://bguv6la4j2q2d"]
 
 [ext_resource type="PackedScene" uid="uid://bepyqci2y2v6x" path="res://objects/player/Player.tscn" id="1_f5mi5"]
 [ext_resource type="Texture2D" uid="uid://dp6qhpe413wr8" path="res://assets/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr" id="2_h6uuc"]
 [ext_resource type="Texture2D" uid="uid://cs4a322aund3h" path="res://assets/textures/dev/grids/Dark/texture_07.png" id="2_qbm35"]
+[ext_resource type="Script" uid="uid://d2o1ca8mt4hno" path="res://scripts/components/HitboxComponent.gd" id="3_ilrk1"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ilrk1"]
 albedo_texture = ExtResource("2_qbm35")
 uv1_offset = Vector3(0.5, 0.5, 0.5)
 uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d7d73"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1sgf4"]
+transparency = 1
+blend_mode = 1
+albedo_color = Color(1, 0.160784, 0.133333, 1)
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_d7d73"]
 panorama = ExtResource("2_h6uuc")
@@ -61,6 +69,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.5, 18)
 use_collision = true
 size = Vector3(9, 1, 9)
 material = SubResource("StandardMaterial3D_ilrk1")
+
+[node name="Hitbox" type="Area3D" parent="Scene"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05092, 1.09684, -6.20766)
+script = ExtResource("3_ilrk1")
+DAMAGE_PER_SECOND = 2.0
+DAMAGE_LINGER_SECONDS = 10.0
+metadata/_custom_type_script = "uid://d2o1ca8mt4hno"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Hitbox"]
+shape = SubResource("BoxShape3D_d7d73")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Scene/Hitbox"]
+material = SubResource("StandardMaterial3D_1sgf4")
 
 [node name="Environment" type="Node3D" parent="."]
 
