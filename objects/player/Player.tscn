@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=4 uid="uid://bepyqci2y2v6x"]
+[gd_scene load_steps=29 format=4 uid="uid://bepyqci2y2v6x"]
 
 [ext_resource type="Script" uid="uid://c25kew3qy76eq" path="res://scripts/components/HealthComponent.gd" id="1_o6ghu"]
 [ext_resource type="Script" uid="uid://cjbixpi8psmql" path="res://scripts/player/PlayerMovement.gd" id="1_sllil"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://d0ucnvvgybuvb" path="res://scripts/player/PlayerCamera.gd" id="3_1fx2d"]
 [ext_resource type="Script" uid="uid://domtguw8m7cfl" path="res://scripts/components/HurtboxComponent.gd" id="5_h7ooo"]
 [ext_resource type="PackedScene" uid="uid://bnmkeorj2njfw" path="res://assets/models/sword/sword.tscn" id="6_t2uaq"]
+[ext_resource type="Script" uid="uid://d2o1ca8mt4hno" path="res://scripts/components/HitboxComponent.gd" id="7_t2uaq"]
 
 [sub_resource type="Image" id="Image_6o7ef"]
 data = {
@@ -1130,6 +1131,251 @@ ProgressBar/styles/fill = SubResource("StyleBoxFlat_4d57e")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o6ghu"]
 
+[sub_resource type="Animation" id="Animation_45d0k"]
+resource_name = "RESET"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head/Camera3D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Head/Swing Hitbox:monitorable")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Head/Swing Hitbox:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Head/Swing Hitbox:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Head/Swing Hitbox:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Head/Sword:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.499999, 0.5, 0.499999)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Head/Sword:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.26536, -0.113446, -2.26893)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Head/Sword:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.662, -0.025, -0.693)]
+}
+
+[sub_resource type="Animation" id="Animation_t2uaq"]
+resource_name = "parry"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Sword:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.152513, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.662, -0.025, -0.693), Vector3(0.071, -0.032, -0.348), Vector3(0.662, -0.025, -0.693)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Sword:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.152513, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1.26536, -0.113446, -2.26893), Vector3(0.539307, 1.48528, -1.36136), Vector3(1.26536, -0.113446, -2.26893)]
+}
+
+[sub_resource type="Animation" id="Animation_veo1v"]
+resource_name = "swing_down_right"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Sword:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0666667, 0.1, 0.133333, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.932, -0.3, -0.693), Vector3(0.3795, -0.18625, -0.908621), Vector3(-0.088, -0.0899999, -0.981509), Vector3(-0.486635, -0.00249994, -0.884267), Vector3(-0.938, 0.085, -0.693)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Sword:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0666667, 0.1, 0.133333, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.109655, -1.06337, 2.82467), Vector3(0.173866, -0.513897, 2.72346), Vector3(0.318104, -0.127143, 2.76121), Vector3(0.538683, 0.320625, 2.75368), Vector3(0.994838, 0.682424, 2.82394)]
+}
+
+[sub_resource type="Animation" id="Animation_sq4k3"]
+resource_name = "swing_left"
+length = 0.5
+step = 0.0333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Sword:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0666667, 0.1, 0.133333, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.919, -0.24, -0.693), Vector3(-0.612199, -0.176464, -0.860718), Vector3(-0.073, -0.1, -0.798), Vector3(0.420616, -0.0757971, -0.815697), Vector3(0.776, -0.08, -0.693)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Sword:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0666667, 0.1, 0.133333, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.584685, 1.00007, 0.336849), Vector3(0.56014, 0.466519, 0.0335476), Vector3(0.324631, 0.0994838, -0.0733038), Vector3(0.454261, -0.312011, 0.00501477), Vector3(0.406662, -0.919789, -0.535816)]
+}
+
+[sub_resource type="Animation" id="Animation_n1h8g"]
+resource_name = "swing_up_right"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Sword:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0666667, 0.1, 0.133333, 0.234869),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.662, 0.285, -0.693), Vector3(0.440403, 0.120543, -0.663443), Vector3(0.258, 0.039, -0.641), Vector3(-0.178, -0.027, -0.821), Vector3(-0.668, -0.105, -0.643)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Sword:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0666667, 0.1, 0.234869),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.165806, -0.532325, -2.05949), Vector3(0.173923, -0.327643, -2.31483), Vector3(0.129698, -0.161759, -2.70299), Vector3(0.279253, 0.820305, -3.50811)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cq43t"]
+_data = {
+&"RESET": SubResource("Animation_45d0k"),
+&"parry": SubResource("Animation_t2uaq"),
+&"swing_down_right": SubResource("Animation_veo1v"),
+&"swing_left": SubResource("Animation_sq4k3"),
+&"swing_up_right": SubResource("Animation_n1h8g")
+}
+
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_sllil")
 ACCELERATION = 50.0
@@ -1262,4 +1508,14 @@ current = true
 current = true
 
 [node name="Sword" parent="Head" instance=ExtResource("6_t2uaq")]
-transform = Transform3D(-0.277975, 0.415259, -0.0170204, -0.115177, -0.096645, -0.476858, -0.399329, -0.261189, 0.149386, 0.662, -0.025, -0.693)
+transform = Transform3D(-0.277976, 0.415258, -0.0170205, -0.115178, -0.0966463, -0.476857, -0.399328, -0.26119, 0.149388, 0.662, -0.025, -0.693)
+
+[node name="Swing Hitbox" type="Area3D" parent="Head"]
+monitoring = false
+script = ExtResource("7_t2uaq")
+metadata/_custom_type_script = "uid://d2o1ca8mt4hno"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_cq43t")
+}

@@ -1,4 +1,4 @@
-extends Node3D
+class_name CopyTransform extends Node3D
 
 @export var TRANSFORM_COPY_NODE: Node3D
 

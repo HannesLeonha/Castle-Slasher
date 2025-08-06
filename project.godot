@@ -11,9 +11,9 @@ config_version=5
 [application]
 
 config/name="Castle Slasher"
-run/main_scene="uid://bguv6la4j2q2d"
+run/main_scene="uid://o10cvvuq2pfj"
 config/features=PackedStringArray("4.4", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://3krr02i0wpp6"
 
 [editor_plugins]
 
