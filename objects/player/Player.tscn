@@ -1,9 +1,11 @@
-[gd_scene load_steps=29 format=4 uid="uid://bepyqci2y2v6x"]
+[gd_scene load_steps=32 format=4 uid="uid://bepyqci2y2v6x"]
 
 [ext_resource type="Script" uid="uid://c25kew3qy76eq" path="res://scripts/components/HealthComponent.gd" id="1_o6ghu"]
-[ext_resource type="Script" uid="uid://cjbixpi8psmql" path="res://scripts/player/PlayerMovement.gd" id="1_sllil"]
+[ext_resource type="Script" uid="uid://cjbixpi8psmql" path="res://scripts/objects/player/PlayerMovement.gd" id="1_sllil"]
 [ext_resource type="Script" uid="uid://c1siyb1asia1b" path="res://scripts/ui/ingame/HealthDisplay.gd" id="2_6o7ef"]
-[ext_resource type="Script" uid="uid://d0ucnvvgybuvb" path="res://scripts/player/PlayerCamera.gd" id="3_1fx2d"]
+[ext_resource type="Script" uid="uid://d0ucnvvgybuvb" path="res://scripts/objects/player/PlayerCamera.gd" id="3_1fx2d"]
+[ext_resource type="Script" uid="uid://b7yt72v634dfc" path="res://scripts/ui/ingame/DashesDisplay.gd" id="3_45d0k"]
+[ext_resource type="Theme" uid="uid://ctyx4qno6vdt5" path="res://assets/Theme.tres" id="3_veo1v"]
 [ext_resource type="Script" uid="uid://domtguw8m7cfl" path="res://scripts/components/HurtboxComponent.gd" id="5_h7ooo"]
 [ext_resource type="PackedScene" uid="uid://bnmkeorj2njfw" path="res://assets/models/sword/sword.tscn" id="6_t2uaq"]
 [ext_resource type="Script" uid="uid://d2o1ca8mt4hno" path="res://scripts/components/HitboxComponent.gd" id="7_t2uaq"]
@@ -1121,6 +1123,7 @@ corner_detail = 6
 
 [sub_resource type="Theme" id="Theme_2qrau"]
 /colors/health = Color(0.32219, 0.927895, 0.404783, 1)
+Label/constants/outline_size = 8
 ProgressBar/colors/font_color = Color(0.95, 0.95, 0.95, 1)
 ProgressBar/colors/font_outline_color = Color(0, 0, 0, 1)
 ProgressBar/constants/outline_size = 8
@@ -1130,6 +1133,8 @@ ProgressBar/styles/background = SubResource("StyleBoxFlat_iy4hj")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_4d57e")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o6ghu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_veo1v"]
 
 [sub_resource type="Animation" id="Animation_45d0k"]
 resource_name = "RESET"
@@ -1377,6 +1382,7 @@ _data = {
 }
 
 [node name="Player" type="CharacterBody3D"]
+collision_layer = 3
 script = ExtResource("1_sllil")
 ACCELERATION = 50.0
 DECELERATION = 25.0
@@ -1391,6 +1397,7 @@ DOWN_GRAVITY = 1.5
 JUMP_VELOCITY = 7.5
 
 [node name="HUD" type="CanvasLayer" parent="."]
+layer = -1
 
 [node name="WeaponViewportContainer" type="SubViewportContainer" parent="HUD"]
 anchors_preset = 15
@@ -1458,7 +1465,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="ProgressBar" type="ProgressBar" parent="HUD" node_paths=PackedStringArray("HEALTH_COMPONENT")]
+[node name="HealthBar" type="ProgressBar" parent="HUD" node_paths=PackedStringArray("HEALTH_COMPONENT")]
 offset_left = 5.0
 offset_top = 5.0
 offset_right = 243.0
@@ -1468,11 +1475,24 @@ theme = SubResource("Theme_2qrau")
 script = ExtResource("2_6o7ef")
 HEALTH_COMPONENT = NodePath("../../HealthComponent")
 
+[node name="DashLabel" type="Label" parent="HUD" node_paths=PackedStringArray("CHARACTER_CONTROLLER")]
+offset_left = 5.0
+offset_top = 37.0
+offset_right = 242.0
+offset_bottom = 63.0
+theme = ExtResource("3_veo1v")
+text = "Dashes: 0"
+script = ExtResource("3_45d0k")
+CHARACTER_CONTROLLER = NodePath("../..")
+
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("1_o6ghu")
 metadata/_custom_type_script = "uid://c25kew3qy76eq"
 
 [node name="HurtboxComponent" type="Area3D" parent="." node_paths=PackedStringArray("HEALTH_COMPONENT")]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
 script = ExtResource("5_h7ooo")
 HEALTH_COMPONENT = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://domtguw8m7cfl"
@@ -1511,9 +1531,15 @@ current = true
 transform = Transform3D(-0.277976, 0.415258, -0.0170205, -0.115178, -0.0966463, -0.476857, -0.399328, -0.26119, 0.149388, 0.662, -0.025, -0.693)
 
 [node name="Swing Hitbox" type="Area3D" parent="Head"]
+visible = false
+collision_layer = 4
+collision_mask = 0
 monitoring = false
 script = ExtResource("7_t2uaq")
 metadata/_custom_type_script = "uid://d2o1ca8mt4hno"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head/Swing Hitbox"]
+shape = SubResource("BoxShape3D_veo1v")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

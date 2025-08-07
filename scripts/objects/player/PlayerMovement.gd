@@ -3,6 +3,8 @@ class_name PlayerController extends CharacterBody3D
 #TODO Implement more movment options
 #TODO Implement a way to control jump time and height seperatly
 
+signal updated_dashes
+
 #INFO Constants
 @export_category("Horizontal Movement")
 ## Speed in target direction per second
@@ -38,10 +40,19 @@ class_name PlayerController extends CharacterBody3D
 ## Maximum speed reachable (excess speed will get removed, 0 for disabling it)
 @export_range(0, 100) var MAX_SPEED: float = 50.0
 
+@export_category("Dash")
+## Amount of velocity applied
+@export_range(0, 50) var DASH_SPEED: float = 5
+## Amount of dashes
+@export_range(0, 10) var MAX_DASHES: int = 3
+## Amount of time a dash needs to recharge
+@export_range(0, 3) var DASH_RECHARGE_TIME: float = 1
+
 #INFO Variables
 var was_on_floor: bool = false
 var coyote_active: bool = false
 var jump_buffer_active: bool = false
+var dashes: int = MAX_DASHES
 
 
 func _physics_process(delta: float) -> void:
@@ -100,28 +111,21 @@ func _update_coyote_variable() -> void:
 	await get_tree().create_timer(COYOTE_TIME).timeout
 	coyote_active = false
 
-#TODO Actually make sliding good (id doesn't slide and is basically just a boost button, on the gamepad it is even bound to the button b... b for boost)
-func _handle_slide() -> void:
-	pass
-	
-	#TODO Handle standing back up
-	
-	#if Input.is_action_pressed("player_slide"):
-	#	if current_speed != AIR_SPEED:
-	#		current_speed = SLIDE_SPEED
-	
-	#if Input.is_action_just_pressed("player_slide"):
-	#	var playerRotation := rotation.y + PI
-	#	var flatLookVector := Vector3(sin(playerRotation), 0 , cos(playerRotation)) * SLIDE_IMPULSE
-	#	velocity += flatLookVector
-	
-	#TODO Make collision box smaller
-
 func _dash() -> void:
-	if Input.is_action_just_pressed("player_slide"):
+	if Input.is_action_just_pressed("player_dash") and dashes > 0:
 		var playerRotation := rotation.y + PI
-		var flatLookVector := Vector3(sin(playerRotation), 0 , cos(playerRotation)) * 5
+		var flatLookVector := Vector3(sin(playerRotation), 0 , cos(playerRotation)) * DASH_SPEED
 		velocity += flatLookVector
+		
+		dashes -= 1
+		updated_dashes.emit()
+		Thread.new().start(_add_dash_after_time)
+
+func _add_dash_after_time() -> void:
+	await get_tree().create_timer(DASH_RECHARGE_TIME).timeout
+	
+	dashes += 1
+	updated_dashes.emit()
 
 func _handle_horizontal_movement(delta: float) -> void:
 	#INFO Input
