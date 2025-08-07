@@ -36,7 +36,7 @@ tonemap_mode = 2
 glow_enabled = true
 glow_bloom = 0.04
 
-[node name="TestScene" type="Node3D"]
+[node name="Test Scene" type="Node3D"]
 
 [node name="Player" parent="." instance=ExtResource("1_f5mi5")]
 
