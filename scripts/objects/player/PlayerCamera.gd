@@ -68,12 +68,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var mouseMotion = event.relative * MOUSE_SENSITIVITY * -1
 		_rotate_player(mouseMotion.x, mouseMotion.y)
-	
-	#TODO Temporary workaround (will get replaced by pause menu)
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	elif event is InputEvent and event.is_action_pressed("ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _ease_in_cubic(x: float) -> float:
 	return x * x

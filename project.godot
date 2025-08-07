@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="Castle Slasher"
+config/description="A dungeon crawler where you eleminated hordes of enemies with a katana"
+config/version="1.0"
 run/main_scene="uid://o10cvvuq2pfj"
+config/use_custom_user_dir=true
 config/features=PackedStringArray("4.4", "GL Compatibility")
+boot_splash/fullsize=false
+boot_splash/image="uid://by2rmlvlq05jk"
 config/icon="uid://3krr02i0wpp6"
 
 [editor_plugins]

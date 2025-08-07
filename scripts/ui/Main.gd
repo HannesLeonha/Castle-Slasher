@@ -2,7 +2,7 @@ extends Node
 
 
 func _on_play_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/levels/TestScene.tscn")
+	get_tree().change_scene_to_file("res://scenes/menu/LevelSelect.tscn")
 
 func _on_options_pressed() -> void:
 	pass

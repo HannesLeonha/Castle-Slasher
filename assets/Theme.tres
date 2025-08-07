@@ -1,4 +1,40 @@
-[gd_resource type="Theme" load_steps=15 format=4 uid="uid://ctyx4qno6vdt5"]
+[gd_resource type="Theme" load_steps=18 format=4 uid="uid://ctyx4qno6vdt5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nohgc"]
+bg_color = Color(0.255659, 0.255659, 0.255659, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.497474, 0.497474, 0.497473, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hbvho"]
+bg_color = Color(0.162066, 0.162066, 0.162065, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.408329, 0.408329, 0.408329, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l7pux"]
+bg_color = Color(0.169245, 0.169245, 0.169245, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.140447, 0.140447, 0.140447, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l6jyl"]
 bg_color = Color(0.2, 0.2, 0.2, 0.768627)
@@ -1117,6 +1153,9 @@ corner_detail = 6
 [resource]
 /colors/health = Color(0.32219, 0.927895, 0.404783, 1)
 Button/font_sizes/font_size = 19
+Button/styles/hover = SubResource("StyleBoxFlat_nohgc")
+Button/styles/normal = SubResource("StyleBoxFlat_hbvho")
+Button/styles/pressed = SubResource("StyleBoxFlat_l7pux")
 Label/constants/outline_size = 8
 Panel/styles/panel = SubResource("StyleBoxFlat_l6jyl")
 ProgressBar/colors/font_color = Color(0.95, 0.95, 0.95, 1)

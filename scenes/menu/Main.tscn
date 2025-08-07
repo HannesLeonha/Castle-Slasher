@@ -1,14 +1,22 @@
-[gd_scene load_steps=3 format=3 uid="uid://o10cvvuq2pfj"]
+[gd_scene load_steps=4 format=3 uid="uid://o10cvvuq2pfj"]
 
 [ext_resource type="Texture2D" uid="uid://cv1n55gchr21s" path="res://assets/textures/ui/Logo.svg" id="1_5mm6g"]
 [ext_resource type="Script" uid="uid://ccxjc0tn5cpe8" path="res://scripts/ui/Main.gd" id="1_trshr"]
+[ext_resource type="Theme" uid="uid://ctyx4qno6vdt5" path="res://assets/Theme.tres" id="3_w1f1g"]
 
 [node name="MainMenu" type="Node3D"]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_trshr")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI"]
+layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.411
 anchor_bottom = 1.0
@@ -18,25 +26,28 @@ offset_right = 55.528
 offset_bottom = -16.0
 grow_vertical = 2
 
-[node name="Logo" type="TextureRect" parent="CanvasLayer/VBoxContainer"]
+[node name="Logo" type="TextureRect" parent="UI/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("1_5mm6g")
 expand_mode = 2
 stretch_mode = 5
 
-[node name="Play" type="Button" parent="CanvasLayer/VBoxContainer"]
+[node name="Play" type="Button" parent="UI/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("3_w1f1g")
 text = "Play"
 
-[node name="Options" type="Button" parent="CanvasLayer/VBoxContainer"]
+[node name="Options" type="Button" parent="UI/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("3_w1f1g")
 text = "Options"
 
-[node name="Quit" type="Button" parent="CanvasLayer/VBoxContainer"]
+[node name="Quit" type="Button" parent="UI/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("3_w1f1g")
 text = "Quit"
 
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/Play" to="CanvasLayer" method="_on_play_pressed"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/Options" to="CanvasLayer" method="_on_options_pressed"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/Quit" to="CanvasLayer" method="_on_quit_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/Play" to="UI" method="_on_play_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/Options" to="UI" method="_on_options_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/Quit" to="UI" method="_on_quit_pressed"]

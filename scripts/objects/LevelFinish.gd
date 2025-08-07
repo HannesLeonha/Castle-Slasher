@@ -7,4 +7,5 @@ func _on_body_entered(body: Node3D) -> void:
 	
 	var playerController: PlayerController = body
 	
-	print(playerController.velocity)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().change_scene_to_file("res://scenes/menu/LevelSelect.tscn")

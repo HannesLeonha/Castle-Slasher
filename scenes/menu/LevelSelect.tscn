@@ -1,3 +1,149 @@
-[gd_scene format=3 uid="uid://dh8bgaopj57ib"]
+[gd_scene load_steps=8 format=3 uid="uid://dh8bgaopj57ib"]
 
-[node name="LevelSelect" type="Node3D"]
+[ext_resource type="Theme" uid="uid://ctyx4qno6vdt5" path="res://assets/Theme.tres" id="1_ac8f1"]
+[ext_resource type="Script" uid="uid://bvmtxyw663xj7" path="res://scripts/ui/level_select/Level.gd" id="2_7cw0n"]
+[ext_resource type="Script" uid="uid://m2f57ao3as4y" path="res://scripts/ui/level_select/Back.gd" id="2_c6o1u"]
+[ext_resource type="Texture2D" uid="uid://d3iik60nku7gl" path="res://assets/textures/ui/levels/TestLevelPreview.png" id="2_mavkn"]
+[ext_resource type="PackedScene" uid="uid://bguv6la4j2q2d" path="res://scenes/levels/TestScene.tscn" id="3_vcrcj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ac8f1"]
+font_size = 71
+
+[sub_resource type="Theme" id="Theme_mavkn"]
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background Panel" type="Panel" parent="."]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 36.0
+theme = ExtResource("1_ac8f1")
+text = "< Back"
+script = ExtResource("2_c6o1u")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.263
+anchor_top = 0.255
+anchor_right = 0.737
+anchor_bottom = 0.745
+offset_left = 0.0239868
+offset_top = -0.240021
+offset_right = -0.0240479
+offset_bottom = 0.23996
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Levels" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_ac8f1")
+text = "Levels"
+label_settings = SubResource("LabelSettings_ac8f1")
+horizontal_alignment = 1
+
+[node name="LevelContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Level" type="VBoxContainer" parent="VBoxContainer/LevelContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_7cw0n")
+NAME = "Test Level 1"
+SCENE = ExtResource("3_vcrcj")
+
+[node name="Name" type="Label" parent="VBoxContainer/LevelContainer/Level"]
+layout_mode = 2
+theme = ExtResource("1_ac8f1")
+text = "Test Level"
+horizontal_alignment = 1
+
+[node name="LevelButton" type="TextureButton" parent="VBoxContainer/LevelContainer/Level"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource("2_mavkn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Time" type="Label" parent="VBoxContainer/LevelContainer/Level"]
+layout_mode = 2
+theme = SubResource("Theme_mavkn")
+text = "Time: --.--.--"
+horizontal_alignment = 1
+
+[node name="Level2" type="VBoxContainer" parent="VBoxContainer/LevelContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_7cw0n")
+NAME = "Test Level 2"
+SCENE = ExtResource("3_vcrcj")
+
+[node name="Name" type="Label" parent="VBoxContainer/LevelContainer/Level2"]
+layout_mode = 2
+theme = ExtResource("1_ac8f1")
+text = "Test Level"
+horizontal_alignment = 1
+
+[node name="LevelButton" type="TextureButton" parent="VBoxContainer/LevelContainer/Level2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource("2_mavkn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Time" type="Label" parent="VBoxContainer/LevelContainer/Level2"]
+layout_mode = 2
+theme = SubResource("Theme_mavkn")
+text = "Time: --.--.--"
+horizontal_alignment = 1
+
+[node name="Level3" type="VBoxContainer" parent="VBoxContainer/LevelContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_7cw0n")
+NAME = "Test Level 3"
+SCENE = ExtResource("3_vcrcj")
+
+[node name="Name" type="Label" parent="VBoxContainer/LevelContainer/Level3"]
+layout_mode = 2
+theme = ExtResource("1_ac8f1")
+text = "Test Level"
+horizontal_alignment = 1
+
+[node name="LevelButton" type="TextureButton" parent="VBoxContainer/LevelContainer/Level3"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource("2_mavkn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Time" type="Label" parent="VBoxContainer/LevelContainer/Level3"]
+layout_mode = 2
+theme = SubResource("Theme_mavkn")
+text = "Time: --.--.--"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Back" to="Back" method="_on_pressed"]
