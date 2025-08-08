@@ -39,6 +39,7 @@ theme = ExtResource("3_w1f1g")
 text = "Play"
 
 [node name="Options" type="Button" parent="UI/VBoxContainer"]
+visible = false
 layout_mode = 2
 theme = ExtResource("3_w1f1g")
 text = "Options"

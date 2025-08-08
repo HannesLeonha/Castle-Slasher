@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=4 uid="uid://bepyqci2y2v6x"]
+[gd_scene load_steps=35 format=4 uid="uid://bepyqci2y2v6x"]
 
 [ext_resource type="Script" uid="uid://c25kew3qy76eq" path="res://scripts/components/HealthComponent.gd" id="1_o6ghu"]
 [ext_resource type="Script" uid="uid://cjbixpi8psmql" path="res://scripts/objects/player/PlayerMovement.gd" id="1_sllil"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://d380w00d6hgiu" path="res://objects/player/Timer.gd" id="5_n1h8g"]
 [ext_resource type="PackedScene" uid="uid://bnmkeorj2njfw" path="res://assets/models/sword/sword.tscn" id="6_t2uaq"]
 [ext_resource type="Script" uid="uid://d2o1ca8mt4hno" path="res://scripts/components/HitboxComponent.gd" id="7_t2uaq"]
+[ext_resource type="Script" uid="uid://d02kpu1ncpuoq" path="res://scripts/objects/player/PlayerAttack.gd" id="11_sq4k3"]
 
 [sub_resource type="Image" id="Image_6o7ef"]
 data = {
@@ -1139,6 +1140,7 @@ font_size = 31
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o6ghu"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_veo1v"]
+size = Vector3(0.325195, 0.166016, 1.30298)
 
 [sub_resource type="Animation" id="Animation_45d0k"]
 resource_name = "RESET"
@@ -1181,19 +1183,19 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Head/Swing Hitbox:monitorable")
+tracks/3/path = NodePath("Head/Sword/Swing Hitbox:monitorable")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [false]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Head/Swing Hitbox:position")
+tracks/4/path = NodePath("Head/Sword/Swing Hitbox:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -1205,7 +1207,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Head/Swing Hitbox:rotation")
+tracks/5/path = NodePath("Head/Sword/Swing Hitbox:rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -1217,7 +1219,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Head/Swing Hitbox:scale")
+tracks/6/path = NodePath("Head/Sword/Swing Hitbox:scale")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -1262,6 +1264,30 @@ tracks/9/keys = {
 "update": 0,
 "values": [Vector3(0.662, -0.025, -0.693)]
 }
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("HurtboxComponent:monitoring")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Head/Sword/Swing Hitbox:DAMAGE")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [10.0]
+}
 
 [sub_resource type="Animation" id="Animation_t2uaq"]
 resource_name = "parry"
@@ -1290,10 +1316,22 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(1.26536, -0.113446, -2.26893), Vector3(0.539307, 1.48528, -1.36136), Vector3(1.26536, -0.113446, -2.26893)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HurtboxComponent:monitoring")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.315503, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, false, true]
+}
 
 [sub_resource type="Animation" id="Animation_veo1v"]
 resource_name = "swing_down_right"
-length = 0.5
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1318,10 +1356,22 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(0.109655, -1.06337, 2.82467), Vector3(0.173866, -0.513897, 2.72346), Vector3(0.318104, -0.127143, 2.76121), Vector3(0.538683, 0.320625, 2.75368), Vector3(0.994838, 0.682424, 2.82394)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head/Sword/Swing Hitbox:monitorable")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.19, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, false]
+}
 
 [sub_resource type="Animation" id="Animation_sq4k3"]
 resource_name = "swing_left"
-length = 0.5
+length = 0.2
 step = 0.0333
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -1347,10 +1397,22 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(0.584685, 1.00007, 0.336849), Vector3(0.56014, 0.466519, 0.0335476), Vector3(0.324631, 0.0994838, -0.0733038), Vector3(0.454261, -0.312011, 0.00501477), Vector3(0.406662, -0.919789, -0.535816)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head/Sword/Swing Hitbox:monitorable")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.19, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, false]
+}
 
 [sub_resource type="Animation" id="Animation_n1h8g"]
 resource_name = "swing_up_right"
-length = 0.5
+length = 0.2349
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1358,7 +1420,7 @@ tracks/0/path = NodePath("Head/Sword:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.0666667, 0.1, 0.133333, 0.234869),
+"times": PackedFloat32Array(0, 0.0666667, 0.1, 0.133333, 0.2349),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(0.662, 0.285, -0.693), Vector3(0.440403, 0.120543, -0.663443), Vector3(0.258, 0.039, -0.641), Vector3(-0.178, -0.027, -0.821), Vector3(-0.668, -0.105, -0.643)]
@@ -1374,6 +1436,30 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(0.165806, -0.532325, -2.05949), Vector3(0.173923, -0.327643, -2.31483), Vector3(0.129698, -0.161759, -2.70299), Vector3(0.279253, 0.820305, -3.50811)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head/Sword/Swing Hitbox:monitorable")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.22, 0.2349),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Head/Sword/Swing Hitbox:DAMAGE")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.22, 0.2349),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [20.0, 20.0, 10.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_cq43t"]
@@ -1504,8 +1590,14 @@ horizontal_alignment = 1
 script = ExtResource("5_n1h8g")
 
 [node name="HealthComponent" type="Node" parent="."]
+unique_name_in_owner = true
 script = ExtResource("1_o6ghu")
 metadata/_custom_type_script = "uid://c25kew3qy76eq"
+
+[node name="PlayerAttack" type="Node" parent="." node_paths=PackedStringArray("ANIMATION_PLAYER")]
+script = ExtResource("11_sq4k3")
+ANIMATION_PLAYER = NodePath("../AnimationPlayer")
+metadata/_custom_type_script = "uid://d02kpu1ncpuoq"
 
 [node name="HurtboxComponent" type="Area3D" parent="." node_paths=PackedStringArray("HEALTH_COMPONENT")]
 collision_layer = 0
@@ -1548,15 +1640,16 @@ current = true
 [node name="Sword" parent="Head" instance=ExtResource("6_t2uaq")]
 transform = Transform3D(-0.277976, 0.415258, -0.0170205, -0.115178, -0.0966463, -0.476857, -0.399328, -0.26119, 0.149388, 0.662, -0.025, -0.693)
 
-[node name="Swing Hitbox" type="Area3D" parent="Head"]
-visible = false
+[node name="Swing Hitbox" type="Area3D" parent="Head/Sword"]
 collision_layer = 4
 collision_mask = 0
 monitoring = false
+monitorable = false
 script = ExtResource("7_t2uaq")
+DAMAGE = 10.0
 metadata/_custom_type_script = "uid://d2o1ca8mt4hno"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Head/Swing Hitbox"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head/Sword/Swing Hitbox"]
 shape = SubResource("BoxShape3D_veo1v")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

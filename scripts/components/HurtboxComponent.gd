@@ -1,5 +1,7 @@
 class_name HurtboxComponent extends Area3D
 
+#TODO When monitoring changes the areas get enetered again, which stacks lingering damage
+
 @export var HEALTH_COMPONENT: HealthComponent
 
 func _ready() -> void:

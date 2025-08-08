@@ -46,6 +46,7 @@ theme = ExtResource("2_chlsi")
 text = "Resume"
 
 [node name="Options" type="Button" parent="MarginContainer/VBoxContainer"]
+visible = false
 layout_mode = 2
 theme = ExtResource("2_chlsi")
 text = "Options"
