@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3 uid="uid://cmmvu4ha7ugth"]
+
+[ext_resource type="Script" uid="uid://3sf26whny5qx" path="res://scripts/objects/enemies/Bat.gd" id="2_6dn4b"]
+[ext_resource type="PackedScene" uid="uid://d3io0b3ia1pn6" path="res://assets/models/enemies/bat/BatModel.tscn" id="2_usprd"]
+[ext_resource type="Script" uid="uid://c25kew3qy76eq" path="res://scripts/components/HealthComponent.gd" id="2_xru85"]
+[ext_resource type="Script" uid="uid://domtguw8m7cfl" path="res://scripts/components/HurtboxComponent.gd" id="3_4uygl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_smso0"]
+size = Vector3(1.74048, 0.551758, 0.913818)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_smso0"]
+radius = 6.89177
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6dn4b"]
+size = Vector3(0.840088, 0.308594, 0.848633)
+
+[node name="Bat" type="CharacterBody3D"]
+script = ExtResource("2_6dn4b")
+
+[node name="Bat" parent="." instance=ExtResource("2_usprd")]
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_xru85")
+MAX_HEALTH = 10.0
+metadata/_custom_type_script = "uid://c25kew3qy76eq"
+
+[node name="HurtboxComponent" type="Area3D" parent="." node_paths=PackedStringArray("HEALTH_COMPONENT")]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("3_4uygl")
+HEALTH_COMPONENT = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://domtguw8m7cfl"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtboxComponent"]
+shape = SubResource("BoxShape3D_smso0")
+
+[node name="PlayerDetector" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetector"]
+shape = SubResource("SphereShape3D_smso0")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_6dn4b")

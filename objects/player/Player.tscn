@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://b7yt72v634dfc" path="res://scripts/ui/ingame/DashesDisplay.gd" id="3_45d0k"]
 [ext_resource type="Theme" uid="uid://ctyx4qno6vdt5" path="res://assets/Theme.tres" id="3_veo1v"]
 [ext_resource type="Script" uid="uid://domtguw8m7cfl" path="res://scripts/components/HurtboxComponent.gd" id="5_h7ooo"]
-[ext_resource type="Script" uid="uid://d380w00d6hgiu" path="res://objects/player/Timer.gd" id="5_n1h8g"]
+[ext_resource type="Script" uid="uid://d380w00d6hgiu" path="res://scripts/components/Timer.gd" id="5_n1h8g"]
 [ext_resource type="PackedScene" uid="uid://bnmkeorj2njfw" path="res://assets/models/sword/sword.tscn" id="6_t2uaq"]
 [ext_resource type="Script" uid="uid://d2o1ca8mt4hno" path="res://scripts/components/HitboxComponent.gd" id="7_t2uaq"]
 [ext_resource type="Script" uid="uid://d02kpu1ncpuoq" path="res://scripts/objects/player/PlayerAttack.gd" id="11_sq4k3"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://bguv6la4j2q2d"]
+[gd_scene load_steps=15 format=3 uid="uid://bguv6la4j2q2d"]
 
 [ext_resource type="PackedScene" uid="uid://bepyqci2y2v6x" path="res://objects/player/Player.tscn" id="1_f5mi5"]
 [ext_resource type="Texture2D" uid="uid://dp6qhpe413wr8" path="res://assets/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr" id="2_h6uuc"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://jwb4bcmywswv" path="res://objects/level/LevelFinish.tscn" id="4_1sgf4"]
 [ext_resource type="PackedScene" uid="uid://ckcxxj8inaafs" path="res://scenes/menu/PauseMenu.tscn" id="4_d7d73"]
 [ext_resource type="PackedScene" uid="uid://c6s8td1thut1t" path="res://scenes/menu/DeathMenu.tscn" id="5_4pj18"]
+[ext_resource type="PackedScene" uid="uid://cmmvu4ha7ugth" path="res://objects/enemies/Bat.tscn" id="5_okjfo"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ilrk1"]
 albedo_texture = ExtResource("2_qbm35")
@@ -78,8 +79,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05092, 1.09684, -6.20766)
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("3_ilrk1")
-DAMAGE_PER_SECOND = 2.0
-DAMAGE_LINGER_SECONDS = 10.0
+DAMAGE = 10.0
 metadata/_custom_type_script = "uid://d2o1ca8mt4hno"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Hitbox"]
@@ -90,6 +90,9 @@ material = SubResource("StandardMaterial3D_1sgf4")
 
 [node name="LevelFinish" parent="Scene" instance=ExtResource("4_1sgf4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.10789, 0.915229, -8.8158)
+
+[node name="Bat" parent="Scene" instance=ExtResource("5_okjfo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.30996, 0.928703, 3.06934)
 
 [node name="DeathMenu" parent="." node_paths=PackedStringArray("PLAYER_CONTROLLER", "PAUSE_MENU") instance=ExtResource("5_4pj18")]
 PLAYER_CONTROLLER = NodePath("../Player")
