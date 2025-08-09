@@ -1140,7 +1140,7 @@ font_size = 31
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o6ghu"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_veo1v"]
-size = Vector3(0.325195, 0.166016, 1.30298)
+size = Vector3(0.325195, 0.166016, 2.7832)
 
 [sub_resource type="Animation" id="Animation_45d0k"]
 resource_name = "RESET"
@@ -1323,7 +1323,7 @@ tracks/2/path = NodePath("HurtboxComponent:monitoring")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.06, 0.315503, 0.34),
+"times": PackedFloat32Array(0, 0.0333333, 0.366667, 0.4),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [true, false, false, true]
@@ -1597,6 +1597,7 @@ metadata/_custom_type_script = "uid://c25kew3qy76eq"
 [node name="PlayerAttack" type="Node" parent="." node_paths=PackedStringArray("ANIMATION_PLAYER")]
 script = ExtResource("11_sq4k3")
 ANIMATION_PLAYER = NodePath("../AnimationPlayer")
+COMBO_TIME = 0.3
 metadata/_custom_type_script = "uid://d02kpu1ncpuoq"
 
 [node name="HurtboxComponent" type="Area3D" parent="." node_paths=PackedStringArray("HEALTH_COMPONENT")]
@@ -1650,6 +1651,7 @@ DAMAGE = 10.0
 metadata/_custom_type_script = "uid://d2o1ca8mt4hno"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Head/Sword/Swing Hitbox"]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 4.47035e-08, 0, -8.9407e-08, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_veo1v")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://d1mmipvjo4dt5"]
+
+[ext_resource type="PackedScene" uid="uid://ow27tixyy5eq" path="res://assets/models/enemies/living_armor/LivingArmorModel.tscn" id="1_1rwci"]
+[ext_resource type="Script" uid="uid://cbwixc38n8a7w" path="res://scripts/objects/enemies/LivingArmor.gd" id="1_aof1x"]
+[ext_resource type="Script" uid="uid://domtguw8m7cfl" path="res://scripts/components/HurtboxComponent.gd" id="2_26fch"]
+[ext_resource type="Script" uid="uid://c25kew3qy76eq" path="res://scripts/components/HealthComponent.gd" id="3_aof1x"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1rwci"]
+radius = 0.54794
+height = 2.43036
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_26fch"]
+radius = 10.1987
+
+[node name="LivingArmor" type="CharacterBody3D"]
+script = ExtResource("1_aof1x")
+SPEED = 100.0
+
+[node name="LivingArmor" parent="." instance=ExtResource("1_1rwci")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.215, 0)
+shape = SubResource("CapsuleShape3D_1rwci")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_aof1x")
+MAX_HEALTH = 30.0
+HEALTH_REGENERATION_PER_SECOND = 2.0
+metadata/_custom_type_script = "uid://c25kew3qy76eq"
+
+[node name="HurtboxComponent" type="Area3D" parent="." node_paths=PackedStringArray("HEALTH_COMPONENT")]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("2_26fch")
+HEALTH_COMPONENT = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://domtguw8m7cfl"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtboxComponent"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.215, 0)
+shape = SubResource("CapsuleShape3D_1rwci")
+
+[node name="PlayerDetector" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetector"]
+shape = SubResource("SphereShape3D_26fch")

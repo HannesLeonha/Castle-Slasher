@@ -24,7 +24,7 @@ func _on_body_entered(body: Node3D) -> void:
 					update_time = false
 	
 	if update_time:
-		if not data or (data and typeof(data) == TYPE_DICTIONARY):
+		if not data or (data and typeof(data) != TYPE_DICTIONARY):
 			data = {}
 		
 		data[scene.name] = playerController.get_node("%Timer").time

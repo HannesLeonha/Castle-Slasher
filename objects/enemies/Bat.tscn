@@ -9,19 +9,20 @@
 size = Vector3(1.74048, 0.551758, 0.913818)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_smso0"]
-radius = 6.89177
+radius = 15.0157
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6dn4b"]
 size = Vector3(0.840088, 0.308594, 0.848633)
 
 [node name="Bat" type="CharacterBody3D"]
 script = ExtResource("2_6dn4b")
+SPEED = 10.0
 
 [node name="Bat" parent="." instance=ExtResource("2_usprd")]
 
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("2_xru85")
-MAX_HEALTH = 10.0
+MAX_HEALTH = 15.0
 metadata/_custom_type_script = "uid://c25kew3qy76eq"
 
 [node name="HurtboxComponent" type="Area3D" parent="." node_paths=PackedStringArray("HEALTH_COMPONENT")]

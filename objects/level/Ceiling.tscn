@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://cly0kyj2g0kfo"]
+
+[ext_resource type="PackedScene" uid="uid://0w5qyqkbqvoo" path="res://assets/models/level/ceiling.glb" id="1_a1tdv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a1tdv"]
+size = Vector3(2, 0.202393, 2)
+
+[node name="Ceiling" instance=ExtResource("1_a1tdv")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0670166, 0)
+shape = SubResource("BoxShape3D_a1tdv")

@@ -1,0 +1,122 @@
+[gd_scene load_steps=11 format=3 uid="uid://dvysvk682w5wj"]
+
+[ext_resource type="PackedScene" uid="uid://bho2k7ch4el5e" path="res://assets/models/level/door.glb" id="1_6g40v"]
+[ext_resource type="Script" uid="uid://bvn6ug3tg0m33" path="res://scripts/objects/Door.gd" id="2_8k4fn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6g40v"]
+size = Vector3(0.375244, 1.20764, 0.117188)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8k4fn"]
+size = Vector3(0.3349, 1.20551, 0.119141)
+
+[sub_resource type="Animation" id="Animation_ajv6o"]
+resource_name = "RESET"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoorLeft:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -3.14159, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DoorRight:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6g40v"]
+resource_name = "open"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoorRight:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -1.68948, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DoorLeft:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -3.14159, 0), Vector3(0, -1.37357, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7cj1v"]
+_data = {
+&"RESET": SubResource("Animation_ajv6o"),
+&"open": SubResource("Animation_6g40v")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dvinu"]
+size = Vector3(0.665039, 2, 0.136719)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_15plh"]
+size = Vector3(1, 0.846436, 0.170898)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xr1fm"]
+size = Vector3(0.622192, 2, 0.129883)
+
+[node name="Door" instance=ExtResource("1_6g40v")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+script = ExtResource("2_8k4fn")
+
+[node name="DoorLeft" parent="." index="1"]
+transform = Transform3D(-0.97, 0, -3.77732e-07, 0, 0.97, 0, 3.77732e-07, 0, -0.97, 0.352862, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="DoorLeft" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorLeft/StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.184357, 0.60788, 0)
+shape = SubResource("BoxShape3D_6g40v")
+
+[node name="DoorRight" parent="." index="2"]
+transform = Transform3D(0.97, 0, 0, 0, 0.97, 0, 0, 0, 0.97, -0.359876, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="DoorRight" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorRight/StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.195709, 0.605133, 0)
+shape = SubResource("BoxShape3D_8k4fn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="3"]
+libraries = {
+&"": SubResource("AnimationLibrary_7cj1v")
+}
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66748, 0, 0)
+shape = SubResource("BoxShape3D_dvinu")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.615112, 0)
+shape = SubResource("BoxShape3D_15plh")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.688844, 0.00468779, -0.000459671)
+shape = SubResource("BoxShape3D_xr1fm")
